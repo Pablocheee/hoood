@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id               BigInt    @id
+  username         String?
+  name             String?
+  reputation       Int       @default(0)
+  health           Int       @default(100)
+  scene            String    @default("начало")
+  inventory        String    @default("[]")
+  currentDay       Int       @default(3)
+  nextQuestTime    DateTime?
+  
+  // Прогресс дней
+  day1Completed    Boolean   @default(false)
+  day1CompletedAt  DateTime?
+  day2Completed    Boolean   @default(false)
+  day2CompletedAt  DateTime?
+
+  createdAt        DateTime  @default(now())
+
+  // --- ПАМЯТЬ ДЛЯ ИИ ---
+  lastPlayerAction String?   // Описание последнего выбора игрока (для контекста)
+  currentAiScene   String?   // Сохраненный JSON текущего события
+}
+
+model Listing {
+  id             String   @id @default(uuid())
+  sellerId       BigInt
+  itemId         String
+  instanceId     String   @unique
+  serialNumber   Int
+  mintDate       String
+  rarity         String
+  itemName       String
+  emoji          String
+  price          Float
+  description    String
+  limitedInfo    String
+  createdAt      DateTime @default(now())
+}
